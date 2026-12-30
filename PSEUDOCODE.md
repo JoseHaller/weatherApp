@@ -5,8 +5,8 @@
 ```text
 define package scripts for development, build, and production start
 configure webpack to bundle src/index.js and its CSS into dist/
-configure webpack to create the page from public/index.html
-proxy /api requests from the development server to the Express server
+copy public/index.html into dist and bundle the browser script and CSS
+serve the page and /api requests through the Express server in development
 ignore generated files, dependencies, and local environment secrets
 provide an environment-variable example without a real API key
 ```

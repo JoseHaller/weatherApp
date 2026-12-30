@@ -1,21 +1,12 @@
+const fs = require("node:fs");
 const path = require("node:path");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = {
   entry: "./src/index.js",
   output: {
-    filename: "assets/[name].[contenthash].js",
+    filename: "assets/main.js",
     path: path.resolve(__dirname, "dist"),
     clean: true,
-  },
-  devServer: {
-    port: 8080,
-    proxy: [
-      {
-        context: ["/api"],
-        target: "http://localhost:3001",
-      },
-    ],
   },
   module: {
     rules: [
@@ -26,8 +17,24 @@ module.exports = {
     ],
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: "./public/index.html",
-    }),
+    {
+      apply(compiler) {
+        compiler.hooks.thisCompilation.tap("CopyHtmlPlugin", (compilation) => {
+          compilation.hooks.processAssets.tap(
+            {
+              name: "CopyHtmlPlugin",
+              stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
+            },
+            () => {
+              const html = fs.readFileSync(path.resolve(__dirname, "public/index.html"), "utf8");
+              compilation.emitAsset(
+                "index.html",
+                new compiler.webpack.sources.RawSource(html),
+              );
+            },
+          );
+        });
+      },
+    },
   ],
 };
