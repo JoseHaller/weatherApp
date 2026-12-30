@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Get current weather conditions for a city anywhere in the world."
+    />
+    <meta name="theme-color" content="#eff5f5" />
+    <title>Weather Window | Current weather by city</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Weather Window home">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>weather<span class="brand-accent">window</span></span>
+        </a>
+        <p class="header-note">A little clarity for your day</p>
+      </header>
+
+      <section class="weather-layout" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">YOUR DAY, IN VIEW</p>
+          <h1 id="page-title">Find your <span>forecast.</span></h1>
+          <p class="intro-copy">
+            Get a quick read on the weather, wherever you’re headed.
+          </p>
+
+          <form id="weather-form" class="search-card">
+            <div class="form-heading">
+              <div>
+                <h2>Check a location</h2>
+                <p>Enter a city and country to see current conditions.</p>
+              </div>
+              <span class="search-symbol" aria-hidden="true">⌕</span>
+            </div>
+
+            <div class="form-fields">
+              <label class="field">
+                <span>City</span>
+                <input
+                  id="city"
+                  name="city"
+                  type="text"
+                  placeholder="e.g. Lisbon"
+                  autocomplete="address-level2"
+                  required
+                  maxlength="100"
+                />
+              </label>
+              <label class="field">
+                <span>Country</span>
+                <input
+                  id="country"
+                  name="country"
+                  type="text"
+                  placeholder="e.g. Portugal"
+                  autocomplete="country-name"
+                  required
+                  maxlength="100"
+                />
+              </label>
+            </div>
+
+            <div class="form-footer">
+              <label class="unit-field" for="unit">
+                <span>Temperature</span>
+                <select id="unit" name="unit">
+                  <option value="c">Celsius (°C)</option>
+                  <option value="f">Fahrenheit (°F)</option>
+                </select>
+              </label>
+              <button id="submit-button" class="search-button" type="submit">
+                <span>Show weather</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <section
+          id="weather-result"
+          class="weather-card"
+          aria-labelledby="result-city"
+          aria-live="polite"
+          hidden
+        >
+          <div class="weather-card-top">
+            <div>
+              <p class="eyebrow">CURRENT WEATHER</p>
+              <h2 id="result-city"></h2>
+            </div>
+            <span class="location-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="current-weather">
+            <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+            <div class="temperature-block">
+              <p id="temperature" class="temperature"></p>
+              <p id="description" class="description"></p>
+            </div>
+          </div>
+
+          <div class="weather-divider"></div>
+
+          <div class="weather-details">
+            <div class="detail">
+              <span class="detail-icon" aria-hidden="true">↗</span>
+              <div>
+                <p class="detail-label">Feels like</p>
+                <p id="feels-like" class="detail-value"></p>
+              </div>
+            </div>
+            <div class="detail">
+              <span class="detail-icon humidity-icon" aria-hidden="true">◌</span>
+              <div>
+                <p class="detail-label">Humidity</p>
+                <p id="humidity" class="detail-value"></p>
+              </div>
+            </div>
+          </div>
+          <p class="data-credit">Weather data by Visual Crossing</p>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <span>Weather Window</span>
+        <span>Current conditions, wherever you are.</span>
+      </footer>
+    </main>
+  </body>
+</html>
